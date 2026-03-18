@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600;700&display=swap" rel="stylesheet">
+<title>Love ❤️</title>
+<style>
+body{
+  margin:0;
+  background: url('a_digital_illustration_features_an_elegant_vertic.png') no-repeat center center fixed;
+  background-size: cover;
+  font-family:'Poppins',sans-serif;
+  text-align:center;
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+  position:relative;
+}
+
+/* Side bouquet emojis */
+body::before, body::after{
+  content:"🌹🌹";
+  position:fixed;
+  top:30%;
+  font-size:24px;
+  opacity:0.6;
+}
+body::before{ left:2%; }
+body::after{ right:2%; }
+
+/* Sections */
+.section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:10px;
+  position:relative;
+  z-index:1;
+}
+
+/* Top text without glow */
+.boldCurves{
+  font-family:'Great Vibes', cursive;
+  font-weight:700;
+  font-size:36px;
+  color:#ff4d6d;
+  margin:20px 10px;
+  /* Glow removed */
+}
+
+/* Glow text */
+.firstLine{
+  font-family:'Great Vibes',cursive;
+  font-size:40px;
+  color:#ff4d6d;
+  margin-top:10px;
+  animation: glowText 2s infinite alternate;
+}
+.glow{
+  font-size:22px;
+  color:#ff4d6d;
+  text-shadow:0 0 8px pink,0 0 16px red,0 0 24px pink;
+  margin-bottom:30px;
+  animation: glowText 2s infinite alternate;
+}
+
+/* Floating images */
+.imgBox{
+  width:70%;
+  max-width:250px;
+  animation: float 3s ease-in-out infinite;
+  margin-bottom:15px;
+  cursor:pointer;
+}
+.imgBox img{
+  width:100%;
+  border-radius:12px;
+}
+
+/* Floating animation */
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+  100%{transform:translateY(0);}
+}
+
+/* Glow effect */
+@keyframes glowText{
+  0%{text-shadow:0 0 6px pink,0 0 12px red,0 0 18px pink;}
+  100%{text-shadow:0 0 12px pink,0 0 18px red,0 0 24px pink;}
+}
+
+/* Text under images */
+.imgText{
+  font-size:16px;
+  color:#ff4d6d;
+  text-shadow:0 0 6px pink,0 0 12px red;
+  margin-bottom:30px;
+  line-height:1.4em;
+}
+
+/* Buttons */
+button{
+  padding:10px 20px;
+  margin:8px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:14px;
+  box-shadow:0 0 8px rgba(255,77,109,0.6);
+  transition:0.3s;
+  position: relative;
+  z-index:10000;
+}
+.okBtn{
+  background:#ff4d6d;
+  color:#fff;
+}
+.okBtn:active{ transform:scale(0.9); }
+
+#noBtn{
+  background:#ccc;
+}
+
+/* Popup message */
+#msg{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0.5);
+  font-size:28px;
+  font-family:'Great Vibes',cursive;
+  color:#ff4d6d;
+  opacity:0;
+  transition:all 0.5s ease;
+  text-shadow:0 0 8px pink,0 0 16px red;
+  z-index:999;
+  pointer-events:none;
+}
+
+/* Rose petals */
+.petal{
+  position:fixed;
+  font-size:18px;
+  color:pink;
+  z-index:1;
+  user-select:none;
+  pointer-events:none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall{
+  0%{transform: translateY(-50px) rotate(0deg); opacity:1;}
+  100%{transform: translateY(110vh) rotate(360deg); opacity:0;}
+}
+
+/* Responsive adjustments */
+@media(max-width:600px){
+  .firstLine{ font-size:32px; }
+  .glow{ font-size:18px; }
+  .imgText{ font-size:14px; }
+  .imgBox{ width:80%; max-width:200px; }
+  button{ font-size:12px; padding:8px 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="petals"></div>
+
+<!-- Top bold curves text (no glow) -->
+<div class="section">
+  <div class="boldCurves">
+    Ye website sirf tumhare liye hain kyoki tum mere liye bahut khash ho
+  </div>
+</div>
+
+<!-- Top extra photo -->
+<div class="section">
+  <div class="imgBox"><img src="photoTopExtra.jpg" onclick="showMsg()"></div>
+</div>
+
+<!-- Radhe Radhe + Glow -->
+<div class="section">
+  <div class="firstLine">Radhe Radhe</div>
+  <div class="glow">I Love You Kiran ❤️</div>
+</div>
+
+<!-- First photo -->
+<div class="section">
+  <div class="imgBox"><img src="photo1.jpg" onclick="showMsg()"></div>
+  <div class="imgText">
+    Tum meri life ki sabse special part ho bacha 😘<br>
+    Tumhari smile meri happiness hai 🥰<br>
+    Mera bacha mera everything mera lifeline 🥰
+  </div>
+</div>
+
+<!-- Second photo -->
+<div class="section">
+  <div class="imgBox"><img src="photo2.jpg" onclick="showMsg()"></div>
+  <div class="imgText">
+    Yaad hai jab ham pehli baar mile the....us din meri duniya ban gyi 🫶<br>
+    Har moment tumhare sath special lagta hai 🌹
+  </div>
+</div>
+
+<!-- Third photo -->
+<div class="section">
+  <div class="imgBox"><img src="photo3.jpg" onclick="showMsg()"></div>
+  <div class="imgText">
+    Main promise krta hoon ki aage se tumhe kabhi hurt nhi karunga<br>
+    Har muskil ham sath milke paar karenge<br><br>
+    Tum meri khushi ho ❤️<br>
+    Tumhare bina adhoora hoon 😥<br>
+    Har lamha sirf tumhare baare me sochta hoon 🥰
+  </div>
+</div>
+
+<!-- Last main photo -->
+<div class="section">
+  <div class="imgBox"><img src="photo4.jpg" onclick="showMsg()"></div>
+</div>
+
+<!-- Last extra photo with text -->
+<div class="section">
+  <div class="imgBox"><img src="photoLastExtra.jpg" onclick="showMsg()"></div>
+  <div class="imgText">
+    Tumhari smile jo mera din bana deti hai 🥰
+  </div>
+</div>
+
+<!-- Last interactive section -->
+<div class="section">
+  <div class="imgText">Mujhe maaf kr do, lado 🥺🙏</div>
+  <button class="okBtn" onclick="showMsg()">OK 💖</button>
+  <button id="noBtn" onclick="moveNo()">No 😢</button>
+</div>
+
+<!-- Popup -->
+<div id="msg">I Love You Kiran ❤️</div>
+
+<script>
+// Rose petals
+function createPetals(){
+  for(let i=0;i<15;i++){
+    let petal=document.createElement("div");
+    petal.className="petal";
+    petal.style.left=Math.random()*100+"vw";
+    petal.style.animationDuration=3+Math.random()*3+"s";
+    petal.style.fontSize=14+Math.random()*18+"px";
+    petal.innerHTML="🌹";
+    document.body.appendChild(petal);
+  }
+}
+createPetals();
+
+// Photo click → message
+function showMsg(){
+  let msg=document.getElementById("msg");
+  msg.style.opacity="1";
+  msg.style.transform="translate(-50%,-50%) scale(1.3)";
+  setTimeout(()=>{ msg.style.opacity="0"; msg.style.transform="translate(-50%,-50%) scale(0.6)"; },1800);
+}
+
+// NO button → move
+function moveNo(){
+  let btn=document.getElementById("noBtn");
+  let x=Math.random()*250-125;
+  let y=Math.random()*250-125;
+  btn.style.transform=`translate(${x}px,${y}px)`;
+}
+</script>
+
+</body>
+</html>
